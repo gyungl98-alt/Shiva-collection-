@@ -1,0 +1,6 @@
+{
+  "name": "TrendWear — Smart Local Fashion Store",
+  "description": "Modern, premium, mobile-first fashion shopping website for Indian local clothing store with trending fashion discovery, WhatsApp checkout, customer style voting, and smart tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

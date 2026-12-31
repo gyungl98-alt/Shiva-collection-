@@ -1,0 +1,102 @@
+import { StoreProduct, CommunityStylePost, StoreInfo } from '../types';
+
+export const initialStoreInfo: StoreInfo = {
+  name: "Shiva Collection",
+  tagline: "Exclusive Clothing Boutique & Community Style Board",
+  taglineHi: "एक्सक्लूसिव क्लॉथिंग बुटीक और कम्युनिटी स्टाइल बोर्ड",
+  phone: "+91 79852 26521",
+  whatsappNumber: "917985226521",
+  displayWhatsapp: "+91 79852 26521",
+  email: "govindprabhakar0@gmail.com",
+  address: "Bedipur Bazar",
+  addressHi: "बेदीपुर बाजार",
+  city: "Harraiya, Basti, UP",
+  landmark: "Bedipur Road, Pool se 20 kadam pichhe",
+  landmarkHi: "बेदीपुर रोड, पूल से 20 कदम पीछे",
+  mapLink: "https://maps.google.com/?q=Bedipur+Bazar+Harraiya+Basti+UP",
+  openingHours: "Mon - Sun: 10:30 AM to 9:30 PM",
+  openingHoursHi: "सोमवार - रविवार: सुबह १०:३० से रात ९:३० तक"
+};
+
+// Store Products (Real products added by the admin — no dummy data)
+export const initialProducts: StoreProduct[] = [];
+
+// Community Posts (Real customer uploads with 30-day auto-expiry — no dummy data)
+export const initialCommunityPosts: CommunityStylePost[] = [];
+
+export const translations = {
+  en: {
+    navHome: "Home",
+    navProducts: "Shop Collection",
+    navDeals: "Offer & Sale Deals",
+    navCommunity: "User Style Board",
+    navTools: "Smart Tools",
+    navContact: "Store & Contact",
+    addProductBtn: "+ Add Store Product",
+    postDressBtn: "+ Share Outfit (30-Day Post)",
+    dealsBadge: "Mega Sale & Deals",
+    dealsHeading: "Clearance Deals & Reduced Price Offers",
+    dealsSub: "Special offers on select boutique clothes. Reduced prices for limited inventory.",
+    communityHeading: "Community Style Board",
+    communitySub: "Customers share dresses and styles they love. Each post stays live for 1 month (30 days) with community likes and WhatsApp sharing!",
+    askOnWhatsapp: "Ask on WhatsApp",
+    contactStore: "Contact Store on WhatsApp",
+    likeBtn: "Like",
+    shareBtn: "Share",
+    daysLeft: "days left",
+    expiresSoon: "Expires soon",
+    freshnessBadge: "Feed Freshness Auto-Monitored",
+    freshnessRule: "Background check automatically flags & hides posts exceeding the 30-day age limit.",
+    runFreshnessCheck: "Run Freshness Check",
+    activePostsTab: "Active Styles",
+    archivedPostsTab: "Archived Posts (>30 Days)",
+    tookitTitle: "Tools for Smart Shopping",
+    tookitDesc: "Use handy calculation tools like clothing size conversions, Indian GST / discount calculators, and outfit budget planners on Tookit.in.",
+    exploreTookit: "Explore Tookit.in",
+    searchPlaceholder: "Search shop clothes, kurtas, shirts, styles...",
+    allCategory: "All Garments",
+    savePrice: "Save",
+    ownerNotice: "Owner Mode Active: You can list new products, feature items on banner, and create clearance sale offers.",
+    storeLocationTitle: "Visit Our Boutique",
+    openingHoursLabel: "Store Timings",
+    contactStoreWhatsapp: "Contact Store on WhatsApp",
+    directionsBtn: "Get Directions"
+  },
+  hi: {
+    navHome: "होम",
+    navProducts: "शॉप कलेक्शन",
+    navDeals: "ऑफर व सेल डील्स",
+    navCommunity: "कम्युनिटी स्टाइल बोर्ड",
+    navTools: "स्मार्ट टूल्स",
+    navContact: "स्टोर व संपर्क",
+    addProductBtn: "+ नया कपड़ा जोड़ें",
+    postDressBtn: "+ ड्रेस शेयर करें (१ माह के लिए)",
+    dealsBadge: "मेगा सेल व डील्स",
+    dealsHeading: "क्लीयरेंस सेल और कम कीमत वाले ऑफर्स",
+    dealsSub: "स्टोर के चुनिंदा परिधानों पर भारी छूट। पुराने स्टॉक को कम दाम पर प्राप्त करें।",
+    communityHeading: "कम्युनिटी फैशन व ट्रेंड बोर्ड",
+    communitySub: "ग्राहक अपनी पसंद की ड्रेस शेयर करते हैं। हर पोस्ट १ महीने (३० दिन) तक लाइव रहती है और फिर खुद हट जाती है!",
+    askOnWhatsapp: "व्हाट्सएप पर पूछें",
+    contactStore: "व्हाट्सएप पर संपर्क करें",
+    likeBtn: "लाइक",
+    shareBtn: "शेयर",
+    daysLeft: "दिन शेष",
+    expiresSoon: "जल्द समाप्त",
+    freshnessBadge: "फीड फ्रेशनेस ऑटो-मॉनिटर्ड",
+    freshnessRule: "३० दिन से पुरानी पोस्ट्स को बैकग्राउंड चेक द्वारा स्वतः फ्लैग व आर्काइव किया जाता है।",
+    runFreshnessCheck: "फ्रेशनेस चेक चलाएं",
+    activePostsTab: "सक्रिय स्टाइल्स",
+    archivedPostsTab: "आर्काइव्ड पोस्ट्स (>३० दिन)",
+    tookitTitle: "स्मार्ट शॉपिंग टूल्स",
+    tookitDesc: "Tookit.in पर कपड़ों के साइज कन्वर्ज़न, जीएसटी/छूट कैलकुलेटर और बजट टूल्स का उपयोग करें।",
+    exploreTookit: "Tookit.in एक्सप्लोर करें",
+    searchPlaceholder: "कुर्ता, शर्ट, टी-शर्ट, स्टाइल खोजें...",
+    allCategory: "सभी कपड़े",
+    savePrice: "बचत",
+    ownerNotice: "मालिक मोड: आप नए कपड़े जोड़ सकते हैं, बैनर में लगा सकते हैं और सेल ऑफर बना सकते हैं।",
+    storeLocationTitle: "हमारे स्टोर पर आएं",
+    openingHoursLabel: "खुलने का समय",
+    contactStoreWhatsapp: "व्हाट्सएप पर संपर्क करें",
+    directionsBtn: "दिशा-निर्देश"
+  }
+};

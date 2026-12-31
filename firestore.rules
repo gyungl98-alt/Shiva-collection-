@@ -1,0 +1,152 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Shared Security Helpers ----
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'govindprabhakar0@gmail.com';
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidImageUrl(url) {
+      return url is string
+        && url.size() >= 1
+        && url.size() <= 900000
+        && (
+          url.matches('^https?://.*')
+          || url.matches('^data:image/(png|jpeg|jpg|webp|gif);base64,.*')
+        );
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'name', 'description', 'imageUrl', 'originalPrice',
+          'salePrice', 'category', 'sizes', 'colors', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'name', 'nameHi', 'description', 'descriptionHi',
+          'imageUrl', 'originalPrice', 'salePrice', 'isOfferDeal',
+          'isBannerFeatured', 'category', 'sizes', 'colors', 'createdAt'
+        ])
+        && (!( 'id' in data ) || isValidId(data.id))
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && isOptionalString(data, 'nameHi', 200)
+        && data.description is string && data.description.size() <= 2000
+        && isOptionalString(data, 'descriptionHi', 2000)
+        && isValidImageUrl(data.imageUrl)
+        && data.originalPrice is number && data.originalPrice >= 0 && data.originalPrice <= 1000000
+        && data.salePrice is number && data.salePrice >= 0 && data.salePrice <= 1000000
+        && isOptionalBool(data, 'isOfferDeal')
+        && isOptionalBool(data, 'isBannerFeatured')
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 64
+        && data.sizes is list && data.sizes.size() <= 20 && (data.sizes.size() == 0 || data.sizes[0] is string)
+        && data.colors is list && data.colors.size() <= 20 && (data.colors.size() == 0 || data.colors[0] is string)
+        && data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 64;
+    }
+
+    function isValidCommunityPost(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'imageUrl', 'userName',
+          'category', 'likesCount', 'sharesCount', 'createdAt', 'expiresAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'description', 'imageUrl', 'userName',
+          'category', 'likesCount', 'sharesCount', 'createdAt',
+          'expiresAt', 'isExpired', 'status', 'archivedAt'
+        ])
+        && (!( 'id' in data ) || isValidId(data.id))
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 1500
+        && isValidImageUrl(data.imageUrl)
+        && data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 64
+        && data.likesCount is number && data.likesCount >= 0 && data.likesCount <= 1000000
+        && data.sharesCount is number && data.sharesCount >= 0 && data.sharesCount <= 1000000
+        && data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 64
+        && data.expiresAt is string && data.expiresAt.size() >= 1 && data.expiresAt.size() <= 64
+        && isOptionalBool(data, 'isExpired')
+        && (!( 'status' in data ) || data.status in ['active', 'expired'])
+        && isOptionalString(data, 'archivedAt', 64);
+    }
+
+    // ---- Store Products Catalog ----
+    // Public storefront read (no PII); create, update, and delete restricted strictly to verified admin
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming());
+      allow update: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && (!('id' in existing()) || incoming().id == existing().id)
+        && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt);
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // ---- Community Style Board (30-Day Posts) ----
+    // Public read & validated outfit sharing; visitors may only adjust likes (+/-1) or shares (+1) on active posts
+    match /community_posts/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if true;
+      allow create: if isValidId(postId)
+        && isValidCommunityPost(incoming())
+        && incoming().likesCount <= 1
+        && incoming().sharesCount == 0
+        && (!('isExpired' in incoming()) || incoming().isExpired == false);
+      allow update: if isValidId(postId)
+        && isValidCommunityPost(incoming())
+        && (
+          isAdmin()
+          || (
+            (!('isExpired' in existing()) || existing().isExpired != true)
+            && (!('id' in existing()) || incoming().id == existing().id)
+            && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt)
+            && (!('expiresAt' in existing()) || incoming().expiresAt == existing().expiresAt)
+            && (
+              (
+                incoming().diff(existing()).affectedKeys().hasOnly(['likesCount'])
+                && (
+                  incoming().likesCount == existing().likesCount + 1
+                  || incoming().likesCount == existing().likesCount - 1
+                )
+              )
+              || (
+                incoming().diff(existing()).affectedKeys().hasOnly(['sharesCount'])
+                && incoming().sharesCount == existing().sharesCount + 1
+              )
+            )
+          )
+        );
+      allow delete: if isAdmin() && isValidId(postId);
+    }
+  }
+}

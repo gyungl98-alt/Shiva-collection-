@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Store garment products listed by the verified store admin for Shiva Collection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "nameHi": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "descriptionHi": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 900000 },
+        "originalPrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "isOfferDeal": { "type": "boolean" },
+        "isBannerFeatured": { "type": "boolean" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sizes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "colors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["name", "description", "imageUrl", "originalPrice", "salePrice", "category", "sizes", "colors", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Customer shared outfits that auto-expire after 30 days.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 900000 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "likesCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "isExpired": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "expired"] },
+        "archivedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["title", "description", "imageUrl", "userName", "category", "likesCount", "sharesCount", "createdAt", "expiresAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Public storefront catalog of clothing products managed solely by verified admin govindprabhakar0@gmail.com."
+    },
+    "/community_posts/{postId}": {
+      "schema": "CommunityPost",
+      "description": "30-day community outfit picks shared by customers."
+    }
+  }
+}
