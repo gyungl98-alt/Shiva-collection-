@@ -6,15 +6,31 @@ type AppletFirebaseConfig = FirebaseOptions & {
   firestoreDatabaseId?: string;
 };
 
+const trimConfigValue = (value: string | undefined) => value?.trim() || undefined;
+
+const normalizeConfig = (config: AppletFirebaseConfig): AppletFirebaseConfig => ({
+  ...config,
+  apiKey: trimConfigValue(config.apiKey),
+  authDomain: trimConfigValue(config.authDomain),
+  databaseURL: trimConfigValue(config.databaseURL),
+  projectId: trimConfigValue(config.projectId),
+  storageBucket: trimConfigValue(config.storageBucket),
+  messagingSenderId: trimConfigValue(config.messagingSenderId),
+  appId: trimConfigValue(config.appId),
+  measurementId: trimConfigValue(config.measurementId),
+  firestoreDatabaseId: trimConfigValue(config.firestoreDatabaseId),
+});
+
 // Load local firebase-applet-config.json when present (e.g., AI Studio / local dev)
 // without failing CI builds (e.g., GitHub Pages) when the file is gitignored.
 const localConfigModules = import.meta.glob<AppletFirebaseConfig>(
   '../../firebase-applet-config.json',
   { eager: true, import: 'default' }
 );
-const localConfig = Object.values(localConfigModules)[0];
+const rawLocalConfig = Object.values(localConfigModules)[0];
+const localConfig = rawLocalConfig ? normalizeConfig(rawLocalConfig) : undefined;
 
-const envConfig: AppletFirebaseConfig = {
+const envConfig = normalizeConfig({
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
@@ -22,7 +38,7 @@ const envConfig: AppletFirebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
   firestoreDatabaseId: import.meta.env.VITE_FIREBASE_DATABASE_ID,
-};
+});
 
 const firebaseConfig: AppletFirebaseConfig | null =
   localConfig?.projectId && localConfig?.apiKey
