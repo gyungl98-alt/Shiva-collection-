@@ -22,7 +22,7 @@ const MainLayout: React.FC = () => {
       {/* 3-Zone Clean Header */}
       <Header />
 
-      <main className="flex-1 pb-16 sm:pb-0">
+      <main className="flex-1 pb-[calc(3.5rem+env(safe-area-inset-bottom))] sm:pb-0">
         {/* 1. Top Banner Carousel: Features Owner's Recent New Arrival Drops */}
         <HeroBannerCarousel />
 

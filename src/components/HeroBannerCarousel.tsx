@@ -209,7 +209,7 @@ export const HeroBannerCarousel: React.FC = () => {
         {/* Carousel Prev/Next Buttons */}
         <button
           onClick={prevSlide}
-          className="absolute left-3 sm:left-6 z-20 p-2.5 rounded-full bg-stone-900/50 hover:bg-stone-900/80 text-stone-200 border border-stone-700/50 backdrop-blur-sm transition-transform active:scale-95 cursor-pointer"
+          className="absolute top-3 sm:top-1/2 sm:-translate-y-1/2 left-3 sm:left-6 z-20 p-2 sm:p-2.5 rounded-full bg-stone-900/50 hover:bg-stone-900/80 text-stone-200 border border-stone-700/50 backdrop-blur-sm transition-transform active:scale-95 cursor-pointer"
           aria-label="Previous banner"
         >
           <ChevronLeft className="w-5 h-5" />
@@ -217,7 +217,7 @@ export const HeroBannerCarousel: React.FC = () => {
 
         <button
           onClick={nextSlide}
-          className="absolute right-3 sm:right-6 z-20 p-2.5 rounded-full bg-stone-900/50 hover:bg-stone-900/80 text-stone-200 border border-stone-700/50 backdrop-blur-sm transition-transform active:scale-95 cursor-pointer"
+          className="absolute top-3 sm:top-1/2 sm:-translate-y-1/2 right-3 sm:right-6 z-20 p-2 sm:p-2.5 rounded-full bg-stone-900/50 hover:bg-stone-900/80 text-stone-200 border border-stone-700/50 backdrop-blur-sm transition-transform active:scale-95 cursor-pointer"
           aria-label="Next banner"
         >
           <ChevronRight className="w-5 h-5" />

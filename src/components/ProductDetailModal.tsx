@@ -14,8 +14,8 @@ export const ProductDetailModal: React.FC = () => {
   const savings = selectedProduct.originalPrice - selectedProduct.salePrice;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/75 backdrop-blur-sm overflow-y-auto">
-      <div className="relative bg-white rounded-2xl max-w-3xl w-full flex flex-col md:flex-row overflow-hidden border border-stone-200 shadow-2xl animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-start md:items-center justify-center p-3 sm:p-4 bg-stone-950/75 backdrop-blur-sm overflow-y-auto">
+      <div className="relative bg-white rounded-2xl max-w-3xl w-full max-h-[calc(100dvh-1.5rem)] flex flex-col md:flex-row overflow-y-auto md:overflow-hidden border border-stone-200 shadow-2xl animate-in zoom-in-95 duration-200">
         <button
           onClick={() => setSelectedProduct(null)}
           className="absolute top-4 right-4 z-20 p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors cursor-pointer"
@@ -25,7 +25,7 @@ export const ProductDetailModal: React.FC = () => {
         </button>
 
         {/* Image (Left) */}
-        <div className="w-full md:w-1/2 aspect-[4/5] bg-stone-100 relative">
+        <div className="w-full md:w-1/2 aspect-[4/3] md:aspect-[4/5] md:min-h-0 bg-stone-100 relative">
           <ImageWithFallback
             src={selectedProduct.imageUrl}
             alt={selectedProduct.name}

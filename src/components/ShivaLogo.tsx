@@ -58,13 +58,13 @@ export const ShivaLogo: React.FC<ShivaLogoProps> = ({
       <div className="flex flex-col justify-center">
         <div className="flex items-baseline gap-1.5 leading-none">
           <span
-            className={`font-display text-xl sm:text-2xl font-bold tracking-wider ${
+            className={`font-display text-lg sm:text-2xl font-bold tracking-wider ${
               isLight ? 'text-white' : 'text-stone-950'
             }`}
           >
             SHIVA
           </span>
-          <span className="text-[11px] sm:text-xs font-semibold tracking-[0.25em] text-amber-600 uppercase font-sans">
+          <span className="text-[9px] sm:text-xs font-semibold tracking-[0.15em] sm:tracking-[0.25em] text-amber-600 uppercase font-sans">
             COLLECTION
           </span>
         </div>

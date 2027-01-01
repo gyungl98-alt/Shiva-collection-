@@ -37,7 +37,7 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Main 3-Zone Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-2 sm:gap-4">
         {/* Zone 1: Stylish Shiva Collection Logo */}
         <a
           href="#"
@@ -86,7 +86,7 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Zone 3: Primary Actions */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
           {/* Admin Status Pill / Login */}
           {isAdmin ? (
             <div className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 bg-amber-500/10 border border-amber-500/30 rounded-lg text-[11px] text-amber-900 font-medium">
@@ -104,7 +104,7 @@ export const Header: React.FC = () => {
           ) : (
             <button
               onClick={() => setIsAdminLoginModalOpen(true)}
-              className="inline-flex items-center gap-1 text-xs text-stone-600 hover:text-stone-900 px-2 py-1 rounded border border-stone-200 sm:border-0 cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs text-stone-600 hover:text-stone-900 px-1.5 sm:px-2 py-1 rounded border border-stone-200 sm:border-0 cursor-pointer"
               title="Admin Login (govindprabhakar0@gmail.com)"
             >
               <ShieldCheck className="w-3.5 h-3.5 sm:hidden text-amber-700" />
@@ -138,7 +138,7 @@ export const Header: React.FC = () => {
           {/* Language Switcher */}
           <button
             onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:text-stone-950 hover:bg-stone-200/60 rounded-md transition-colors cursor-pointer border border-stone-200"
+            className="flex items-center gap-1 px-1.5 sm:px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:text-stone-950 hover:bg-stone-200/60 rounded-md transition-colors cursor-pointer border border-stone-200"
             title="Switch Language"
           >
             <Globe className="w-3.5 h-3.5 text-stone-500" />
@@ -150,7 +150,7 @@ export const Header: React.FC = () => {
             href={getWhatsAppGeneralContactUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 rounded-md transition-colors"
+            className="hidden sm:flex p-2 text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 rounded-md transition-colors"
             title="Chat with Shiva Collection on WhatsApp"
             aria-label="Chat with Shiva Collection on WhatsApp"
           >

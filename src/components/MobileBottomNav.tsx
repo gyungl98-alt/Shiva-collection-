@@ -19,7 +19,7 @@ export const MobileBottomNav: React.FC = () => {
   };
 
   return (
-    <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-stone-900 text-stone-300 border-t border-stone-800 h-14 px-3 flex items-center justify-around shadow-2xl">
+    <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-stone-900 text-stone-300 border-t border-stone-800 min-h-14 pb-[env(safe-area-inset-bottom)] px-3 flex items-center justify-around shadow-2xl">
       <button
         onClick={() => scrollTo('products-section')}
         className="flex flex-col items-center justify-center text-[10px] font-medium text-stone-300 hover:text-white cursor-pointer"
